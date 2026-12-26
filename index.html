@@ -31,7 +31,66 @@
 .sister-site{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;padding:10px 18px;min-height:44px;max-width:100%;border:1px solid #78b59b;border-radius:12px;background:#193c38;color:#d5ffeb;text-decoration:none;font-size:14px;font-weight:700;line-height:1.5;transition:background .15s}.sister-site:hover{background:#28554b}.sister-site:focus-visible{outline:3px solid var(--pink);outline-offset:4px}.sister-site svg{width:20px;height:20px;flex:none}
 .art.ratao{background:radial-gradient(ellipse,#266363,#173049 65%,#10172f)}.art.ratao strong{font-size:clamp(20px,4vw,26px);letter-spacing:.03em;text-shadow:0 0 12px #74efde}.art.ratao small{color:#ffe1a0}
 .art.pedal{background:radial-gradient(ellipse at 50% 35%,#337187,#183956 60%,#121a34);border-bottom-color:#4486a0}.art.pedal strong{font-size:clamp(20px,3.5vw,26px);letter-spacing:.025em;text-align:center;text-shadow:0 0 12px #88eeff}.art.pedal small{color:#ffdf9f}
+
+/* ゲーム一覧・ページ切り替え */
+.catalog-title,.mini-link,.page-bar,.pager,.page-control{display:flex;align-items:center}
+.catalog-title{flex-wrap:wrap}
+.catalog-title .count{margin-left:14px}
+.catalog-title .count,.mini-link,.page-control{white-space:nowrap}
+.catalog-head{margin-bottom:16px}
+.mini-link{
+  justify-content:center;min-height:48px;padding:5px 15px 5px 9px;
+  border:1px solid #9784d7;border-radius:12px;background:linear-gradient(115deg,#453672,#30244e);
+  font-size:15px;font-weight:700;color:#f5efff;text-decoration:none
+}
+.mini-link .mini-art{width:44px;height:34px;margin:0 8px 0 0;filter:drop-shadow(0 2px 3px #12102670)}
+.mini-link::after,.step::before{content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.mini-link::after{margin-left:10px;color:#dfcfff}
+.page-bar{justify-content:space-between;flex-wrap:wrap;margin:0 0 20px;border-top:1px solid #56548577;padding-top:15px}
+.page-range{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;line-height:1.6;margin:0}
+.page-range b{color:#eff6ff;font-weight:700;margin-right:10px}
+.pager{justify-content:center;flex-wrap:wrap}
+.page-control+.page-control{margin-left:8px}
+.pager-bottom{margin-top:26px}
+.page-control{
+  min-width:44px;min-height:44px;justify-content:center;padding:0 8px;border-radius:11px;
+  color:#d9faff;background:var(--panel);border:1px solid #596c99;font-size:16px;font-weight:700;
+  text-decoration:none;font-variant-numeric:tabular-nums;line-height:1.3;touch-action:manipulation
+}
+.step{min-width:80px;font-size:14px}
+.prev::before{transform:rotate(-135deg);margin-right:8px}
+.next::before{margin-left:8px}
+.next{flex-direction:row-reverse}
+.page-control[aria-current="page"]{background:#86f1f8;border-color:var(--cyan);color:#07131d;box-shadow:0 0 14px #6ef8ff35}
+.page-control[aria-disabled="true"]{color:#8590af;border-color:#39445f;background:#14192b}
+.page-control:focus-visible,.mini-link:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#game-list,#minigames{scroll-margin-top:18px}
+@media(hover:hover){
+  .pager a:hover{color:white;background:#273653;border-color:var(--cyan)}
+  .mini-link:hover{background:#534287;border-color:#c9bbff}
+}
+@media(max-width:620px){
+  .catalog-title{flex-direction:column;align-items:flex-start}
+  .catalog-title .count{font-size:12px;margin-top:3px}
+  .page-bar{flex-direction:column;justify-content:center;padding-top:12px;margin-bottom:16px}
+  .page-range{font-size:13px;margin-bottom:10px}
+  .mini-link{font-size:14px;padding:5px 12px 5px 6px}
+  .mini-link .mini-art{width:36px;height:30px;margin-right:5px}
+  .mini-link::after{margin-left:7px}
+  .step{min-width:70px}
+}
+@media(max-width:360px){
+  .page-control+.page-control{margin-left:4px}
+  .prev::before{margin-right:4px}
+  .next::before{margin-left:4px}
+  .step{min-width:60px;padding:0 6px}
+  .mini-link{font-size:13px;padding:5px 9px 5px 4px}
+  .mini-link .mini-art{width:28px;margin-right:3px}
+  .mini-link::after{margin-left:4px}
+  .catalog-head{flex-wrap:wrap;gap:6px}
+}
 </style>
+<noscript><style>#minigames[hidden]{display:block!important;margin-top:32px}</style></noscript>
 <!-- Google Analytics: EL'S GAME CENTER -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PD1WJ5QZM0"></script>
 <script>
@@ -48,7 +107,15 @@ gtag('config', 'G-PD1WJ5QZM0', {allow_google_signals: false, allow_ad_personaliz
 <meta name="apple-mobile-web-app-title" content="エルズゲームセンター">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-</head><body><header><div class="small">EL'S GAME CENTER</div><h1>エルズゲームセンター</h1><p class="notice">※自作ゲームのため不具合はご了承ください</p><p>オリジナルゲームを楽しもう！</p><nav aria-label="姉妹サイト"><a class="sister-site" href="https://akrrx7-lgtm.github.io/els-life/"> <span aria-hidden="true">⌂</span> エルズライフへ <span aria-hidden="true">↗</span></a></nav></header><main><section id="game-list" aria-labelledby="games-title"><div class="section"><h2 id="games-title" tabindex="-1">ゲーム一覧</h2><span class="count">掲載ゲーム：22本</span></div><div class="games">
+</head><body><header><div class="small">EL'S GAME CENTER</div><h1>エルズゲームセンター</h1><p class="notice">※自作ゲームのため不具合はご了承ください</p><p>オリジナルゲームを楽しもう！</p><nav aria-label="姉妹サイト"><a class="sister-site" href="https://akrrx7-lgtm.github.io/els-life/"> <span aria-hidden="true">⌂</span> エルズライフへ <span aria-hidden="true">↗</span></a></nav></header><main><section id="game-list" aria-labelledby="games-title"><div class="section catalog-head">
+<div class="catalog-title"><h2 id="games-title" tabindex="-1">ゲーム一覧</h2><span class="count">掲載ゲーム：23本</span></div>
+<a class="mini-link" id="open-minigames" href="#minigames"><span aria-hidden="true" style="display:flex"><svg class="mini-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="46" height="46" rx="9" fill="#283d68" stroke="#a6deff" stroke-width="2" transform="rotate(-9 29 31)"/><path d="M16 37L41 22M33 22L43 21L40 31" stroke="#fbe2a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="15" width="46" height="46" rx="9" fill="#325e56" stroke="#b9f8c9" stroke-width="2" transform="rotate(9 81 38)"/><circle cx="81" cy="38" r="16" fill="#f4e7c9"/><circle cx="81" cy="38" r="11" fill="#b93d63"/><circle cx="81" cy="38" r="6" fill="#fff1d5"/><circle cx="81" cy="38" r="3" fill="#b93d63"/><path d="M49 55v12m-6-6h12" stroke="#f0ccff" stroke-width="3" stroke-linecap="round"/></svg></span>ミニゲーム集</a>
+</div>
+<div class="page-bar" hidden>
+<p class="page-range" id="main-range" aria-live="polite" aria-atomic="true"><b>メインゲーム</b><span></span></p>
+<nav class="pager" aria-label="メインゲームのページ切り替え（上）" hidden></nav>
+</div>
+<div class="games">
 <article class="game"><div class="art" aria-hidden="true"><div class="tiles"><span class="tile red">中</span><span class="tile">發</span><span class="tile">東</span><span class="tile red">七</span></div><strong>蒼天麻雀</strong><small>MAHJONG</small></div><div class="info"><span class="genre">テーブルゲーム</span><h3>蒼天麻雀</h3><p class="description">麻雀を楽しめるオリジナルゲーム。オンライン対戦にも対応。</p><a class="play" data-analytics-event="portal_launch_mahjong" href="https://akrrx7-lgtm.github.io/souten-mahjong/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art hitmaker" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M34 12h44c12 0 20 9 24 23l6 19c4 14-8 19-17 11L73 49H39L21 65C12 73 0 68 4 54l6-19C14 21 22 12 34 12Z" fill="#d9c8ff" stroke="#a68be9" stroke-width="2"/><path d="M29 24h9v9h9v9h-9v9h-9v-9h-9v-9h9z" fill="#392a60"/><circle cx="83" cy="27" r="5" fill="#7e52dc"/><circle cx="94" cy="38" r="5" fill="#e879ce"/><circle cx="72" cy="38" r="5" fill="#49b9df"/><circle cx="83" cy="49" r="5" fill="#7e52dc"/><rect x="51" y="30" width="10" height="4" rx="2" fill="#65528f"/></svg><strong>ヒットメーカー</strong><small>HIT MAKER</small></div><div class="info"><span class="genre">経営シミュレーション</span><h3>ヒットメーカー</h3><p class="description">ゲーム会社を経営し、開発・発売を通じてヒット作を生み出そう！</p><a class="play" data-analytics-event="portal_launch_hitmaker" href="https://akrrx7-lgtm.github.io/hitmeker/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art kabutoretia" aria-hidden="true"><svg class="stock-chart" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="102" height="62" rx="8" fill="#181f2b" stroke="#b7a56b" stroke-width="2"/><path d="M16 20H96M16 36H96M16 52H96M32 12V60M56 12V60M80 12V60" stroke="#8c8350" stroke-opacity=".35"/><path d="M16 53L35 40L48 47L67 25L79 33L96 15" stroke="#f5d36a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 15H96V28" stroke="#f5d36a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>カブトレティア</strong><small>KABUTORETIA</small></div><div class="info"><span class="genre">株式投資シミュレーション</span><h3>カブトレティア</h3><p class="description">株式投資に挑戦し、資産を増やしていくシミュレーションゲーム。</p><a class="play" data-analytics-event="portal_launch_kabutoretia" href="https://akrrx7-lgtm.github.io/kabutoretia/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
@@ -63,9 +130,18 @@ gtag('config', 'G-PD1WJ5QZM0', {allow_google_signals: false, allow_ad_personaliz
 <article class="game"><div class="art" style="background:radial-gradient(ellipse at 50% 32%,#813746,#401c35 58%,#13162d);border-bottom-color:#8a415a" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="56" cy="36" r="29" fill="#1d1529" stroke="#ffb099" stroke-width="2.5"/><circle cx="56" cy="36" r="23" stroke="#f66769" stroke-width="1.5" stroke-dasharray="2 4.02"/><path d="M7 36H36M76 36H105M56 2V20M56 52V70" stroke="#fff2d9" stroke-width="2.5" stroke-linecap="round"/><path d="M13 32V40M19 32V40M93 32V40M99 32V40M52 15H60M52 57H60" stroke="#ff887d" stroke-width="1.5"/><path d="M44 31L50 26V46M58 26H68L60 35H63A5.5 5.5 0 1 1 58 43" stroke="#fff1d6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><strong style="text-shadow:0 0 12px #ff827e">プルポ13</strong><small style="color:#ffdbcc">SNIPER MISSION</small></div><div class="info"><span class="genre">狙撃アクション</span><h3>プルポ13</h3><p class="description">顔写真を手がかりに、人混みから標的を見つけて狙い撃とう！全20ミッションに挑戦。横画面専用です。</p><a class="play" data-analytics-event="portal_launch_purupo13" href="https://akrrx7-lgtm.github.io/purupo13/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art" style="background:radial-gradient(ellipse at 50% 32%,#2865a8,#1d3675 55%,#151530);border-bottom-color:#4975ab" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke-linejoin="round"><path d="M38 23L3 11Q4 23 24 29L10 26Q13 35 30 39L18 37Q22 46 39 47" fill="#c5ecff" stroke="#f4fcff" stroke-width="2"/><path d="M74 23L109 11Q108 23 88 29L102 26Q99 35 82 39L94 37Q90 46 73 47" fill="#c5ecff" stroke="#f4fcff" stroke-width="2"/><path d="M56 6L83 16L80 38Q77 55 56 67Q35 55 32 38L29 16Z" fill="#e99b38" stroke="#ffe799" stroke-width="2"/><path d="M56 11L78 19L75 38Q73 51 56 61Q39 51 37 38L34 19Z" fill="#163d85" stroke="#ffeb9a" stroke-width="2"/><path d="M56 13L76 20L73 38Q71 49 56 59Z" fill="#2465be"/><path d="M58 18L43 39H55L50 55L70 31H58L66 18Z" fill="#ffcf4a" stroke="#fff2b2" stroke-width="1.5"/><path d="M18 49L20 54L25 56L20 58L18 63L16 58L11 56L16 54ZM91 3L92.5 7L96 8L92.5 9.5L91 13L89.5 9.5L86 8L89.5 7Z" fill="#fff6b8"/></g></svg><strong style="font-size:clamp(21px,3.5vw,27px);letter-spacing:.04em;text-shadow:0 0 12px #77caff">蒼天バスターズ</strong><small style="color:#d4efff">SOUTEN BUSTERS</small></div><div class="info"><span class="genre">横スクロールアクション</span><h3>蒼天バスターズ</h3><p class="description">エル、サクヤ、ディアナ、ロココから一人を選ぼう。溜め攻撃と必殺技で敵を倒し、鐘楼を目指せ！</p><a class="play" data-analytics-event="portal_launch_busters" href="https://akrrx7-lgtm.github.io/busters/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art" style="background:radial-gradient(ellipse at 50% 30%,#5c3a77,#321e4f 61%,#15142f);border-bottom-color:#8a6588" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 12L12.5 17L17 18.5L12.5 20L11 25L9.5 20L5 18.5L9.5 17ZM87 6L89 12L95 14L89 16L87 22L85 16L79 14L85 12ZM100 28L101 31.5L105 33L101 34L100 38L99 34L95 33L99 31.5Z" fill="#ffdf96"/><circle cx="16" cy="42" r="1.5" fill="#f5d9ff"/><circle cx="77" cy="30" r="1" fill="#fff5cb"/><g transform="rotate(-51 63 47)"><path d="M63 43V57" stroke="#c6924a" stroke-width="7"/><rect x="58" y="54" width="10" height="26" rx="4" fill="#992945" stroke="#ffdb8d" stroke-width="2.5"/><path d="M58 59H68M58 74H68" stroke="#ffda8d" stroke-width="2"/></g><circle cx="45" cy="30" r="26" fill="#142044" stroke="#c28742" stroke-width="6"/><circle cx="45" cy="29.5" r="26.5" stroke="#ffe4a4" stroke-width="3"/><circle cx="54.5" cy="20" r="9" fill="#fff1c1"/><path d="M26 42V30H37V24L44 16L51 24V30H62V42Q44 61 26 42Z" fill="#432e55"/><path d="M24 31L29 24H36V21L44 13L52 21V24H59L64 31H50V23L44 17L38 23V31Z" fill="#0b1530"/><path d="M36 26L44 17L52 26M25 31H36M52 31H63" stroke="#e5a98e" stroke-width="1.5" stroke-linejoin="round"/><path d="M29 34H32V39H29ZM55 34H58V39H55ZM42 26H46V30H42ZM40 45V38A4 4 0 0 1 48 38V45Z" fill="#ffda7c"/><path d="M25 25Q27 16 35 13" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/><path d="M28 44H61Q45 60 28 44Z" fill="#0b1530"/></svg><strong style="font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(17px,6vw,21px);letter-spacing:.02em;color:#fff0c9;text-shadow:0 0 12px #e5ad89;text-align:center;word-break:keep-all">名探偵レナ　孤島の洋館</strong><small style="color:#f5dab1">DETECTIVE RENA</small></div><div class="info"><span class="genre">推理アドベンチャー</span><h3 style="font-size:clamp(17px,6vw,21px);word-break:keep-all">名探偵レナ　孤島の洋館</h3><p class="description">レナを孤島の洋館に招いたのは誰？ 7人の容疑者の証言と証拠品を照らし合わせ、事件の真相を突き止めよう！</p><a class="play" data-analytics-event="portal_launch_meitantei_rena" href="https://akrrx7-lgtm.github.io/meitantei-Rena/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
-<article class="game"><div class="art minigames" aria-hidden="true"><svg class="mini-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="8" width="46" height="46" rx="9" fill="#283d68" stroke="#a6deff" stroke-width="2" transform="rotate(-9 29 31)"/><path d="M16 37L41 22M33 22L43 21L40 31" stroke="#fbe2a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="15" width="46" height="46" rx="9" fill="#325e56" stroke="#b9f8c9" stroke-width="2" transform="rotate(9 81 38)"/><circle cx="81" cy="38" r="16" fill="#f4e7c9"/><circle cx="81" cy="38" r="11" fill="#b93d63"/><circle cx="81" cy="38" r="6" fill="#fff1d5"/><circle cx="81" cy="38" r="3" fill="#b93d63"/><path d="M49 55v12m-6-6h12" stroke="#f0ccff" stroke-width="3" stroke-linecap="round"/></svg><strong>ミニゲーム集</strong><small>MINI GAMES</small></div><div class="info"><span class="genre">ミニゲーム・8作品</span><h3>ミニゲーム集</h3><p class="description">短時間で気軽に楽しめるミニゲームを集めました。好きなゲームを選んで遊ぼう！</p><a class="play" id="open-minigames" href="#minigames">▶ ミニゲーム集を開く</a><p class="hint">ミニゲーム専用の一覧画面へ移動します</p></div></article>
-</div></section>
-<section id="minigames" aria-labelledby="mini-title" hidden><a class="back-link" href="#home">← ゲーム一覧へ戻る</a><div class="section"><h2 id="mini-title" tabindex="-1">ミニゲーム集</h2><span class="count">収録ゲーム：8本</span></div><p class="mini-intro">好きなミニゲームを選んで、気軽に楽しもう！</p><div class="games">
+<article class="game"><div class="art" style="background:radial-gradient(ellipse at 50% 30%,#1c7481,#124761 59%,#101b34);border-bottom-color:#428797" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="38" cy="28" r="23" fill="#ffce70"/><path d="M16 34H60M19 40H57M25 46H51" stroke="#f29c52" stroke-width="3"/><g stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-29 58 33)"><path d="M39 34Q29 22 18 23L24 34L18 45Q30 44 39 34ZM49 23L59 13Q68 14 73 24M52 43L64 51L68 43" fill="#34b5bf" stroke="#103950" stroke-width="2.5"/><path d="M35 34Q62 4 94 31L88 34L94 36Q66 58 35 34Z" fill="#e2fcff" stroke="#103950" stroke-width="2.7"/><path d="M37 34Q63 7 92 31L87 34Q63 28 37 34Z" fill="#289da9"/><path d="M42 35Q58 30 72 34Q57 35 50 39Z" fill="#ff9773"/><path d="M74 26Q70 34 77 40M64 35L56 41" stroke="#17657a" stroke-width="2.4"/><circle cx="82" cy="29" r="3.7" fill="white"/><circle cx="82.6" cy="29" r="2.2" fill="#0a3147"/></g><path d="M6 55Q14 50 22 55T38 55T54 55T70 55T86 55T102 55" stroke="#beffff" stroke-width="3"/><path d="M19 64Q27 59 35 64T51 64T67 64T83 64M83 45L90 39M15 49L9 45" stroke="#5ee1df" stroke-width="3"/><circle cx="96" cy="31" r="2" fill="#aaffff"/><circle cx="12" cy="38" r="2.5" fill="#aaffff"/></g></svg><strong style="text-shadow:0 0 12px #72f6e3">釣り日和</strong><small style="color:#d4fff4">TSURI BIYORI</small></div><div class="info"><span class="genre">釣りシミュレーション</span><h3>釣り日和</h3><p class="description">「釣り人人生モード」で腕を磨いて大会に挑戦！「フリーモード」では好きな釣り場で気ままに大物を狙おう。</p><a class="play" data-analytics-event="portal_launch_tsuribito" href="https://akrrx7-lgtm.github.io/tsuribito/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
+
+<!-- メインゲームの追加位置 -->
+</div>
+<nav class="pager pager-bottom" aria-label="メインゲームのページ切り替え（下）" hidden></nav>
+</section>
+<section id="minigames" aria-labelledby="mini-title" hidden><a class="back-link" href="#game-list">← ゲーム一覧へ戻る</a><div class="section"><h2 id="mini-title" tabindex="-1">ミニゲーム集</h2><span class="count">収録ゲーム：8本</span></div><p class="mini-intro">好きなミニゲームを選んで、気軽に楽しもう！</p>
+<div class="page-bar" hidden>
+<p class="page-range" id="mini-range" aria-live="polite" aria-atomic="true"><b>ミニゲーム</b><span></span></p>
+<nav class="pager" aria-label="ミニゲームのページ切り替え（上）" hidden></nav>
+</div>
+<div class="games">
 <article class="game"><div class="art soutenel" aria-hidden="true"><svg class="bow-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="#c4edff" opacity=".32"><ellipse cx="24" cy="16" rx="23" ry="8"/><ellipse cx="89" cy="57" rx="22" ry="8"/></g><path d="M58 5Q94 36 58 67" stroke="#f8cf78" stroke-width="5" stroke-linecap="round"/><path d="M58 5L42 36L58 67" stroke="#e9faff" stroke-width="2"/><path d="M12 36H94" stroke="#fff3aa" stroke-width="4" stroke-linecap="round"/><path d="M94 28L108 36L94 44Z" fill="#fff8d6"/><path d="M12 36L5 29M12 36L5 43" stroke="#c7f5ff" stroke-width="3" stroke-linecap="round"/></svg><strong>蒼天のエル</strong><small>SOUTEN NO EL</small></div><div class="info"><span class="genre">横スクロールシューティング</span><h3>蒼天のエル</h3><p class="description">青空を駆ける弓使いエルを操作し、光の矢でカメムシ軍団と巨大ボスに挑もう！</p><a class="play" data-analytics-event="portal_launch_souten_el" href="https://akrrx7-lgtm.github.io/Souten-no-el-1/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art yabusame" aria-hidden="true"><svg class="target-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M79 48V68" stroke="#c3a371" stroke-width="7" stroke-linecap="round"/><circle cx="79" cy="29" r="24" fill="#76543b" stroke="#e5c99a" stroke-width="2"/><circle cx="79" cy="29" r="20" fill="#f6e8c9"/><circle cx="79" cy="29" r="14" fill="#b93842"/><circle cx="79" cy="29" r="9" fill="#fff1d4"/><circle cx="79" cy="29" r="4" fill="#99313a"/><path d="M9 58L77 30" stroke="#fff4d4" stroke-width="4" stroke-linecap="round"/><path d="M64 26L82 28L70 42Z" fill="#fff4d4"/><path d="M11 58L4 51M11 58L12 67" stroke="#83e4e4" stroke-width="4" stroke-linecap="round"/></svg><strong>流鏑馬のエル</strong><small>YABUSAME NO EL</small></div><div class="info"><span class="genre">アクション・射撃ゲーム</span><h3>流鏑馬のエル</h3><p class="description">馬に乗ったエルを操作し、30秒以内に流れてくる的を射抜いて最高得点を目指そう！</p><a class="play" data-analytics-event="portal_launch_yabusame_el" href="https://akrrx7-lgtm.github.io/yabusame-no-el/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art sevendrop" aria-hidden="true"><div class="drop-blocks"><div class="drop-col"><span class="drop-block purple">3</span><span class="drop-block">2</span></div><div class="drop-col"><span class="drop-block gold">7</span><span class="drop-block green">1</span></div><div class="drop-col"><span class="drop-block gold">7</span></div></div><strong>セブンドロップ</strong><small>SEVEN DROP</small></div><div class="info"><span class="genre">落ち物パズル</span><h3>セブンドロップ</h3><p class="description">数字を組み合わせて楽しむ落ち物パズルゲーム。</p><a class="play" data-analytics-event="portal_launch_sevendrop" href="https://akrrx7-lgtm.github.io/three-seven/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
@@ -74,7 +150,10 @@ gtag('config', 'G-PD1WJ5QZM0', {allow_google_signals: false, allow_ad_personaliz
 <article class="game"><div class="art yokenbuggy" aria-hidden="true"><svg class="buggy-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 62H109M5 53H18M1 43H13" stroke="#e9be82" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M21 46L29 33L47 32L52 15H76L90 35L103 41L101 51H17Z" fill="#d88e3c" stroke="#ffe1a1" stroke-width="2" stroke-linejoin="round"/><path d="M49 33L56 19H73L84 34Z" fill="#283d50" stroke="#ffe1a1" stroke-width="2"/><path d="M63 19L61 34M25 41H42M89 40H100" stroke="#f9e7c0" stroke-width="3" stroke-linecap="round"/><path d="M36 43H76" stroke="#8d4c28" stroke-width="4" stroke-linecap="round"/><g fill="#202331" stroke="#858b92" stroke-width="2"><circle cx="28" cy="53" r="13"/><circle cx="88" cy="53" r="13"/></g><g fill="#d7d3c8" stroke="#555969" stroke-width="2"><circle cx="28" cy="53" r="6"/><circle cx="88" cy="53" r="6"/></g></svg><strong>ヨーケンのバギークロス</strong><small>YO-KEN BUGGY CROSS</small></div><div class="info"><span class="genre">レース・アクション</span><h3>ヨーケンのバギークロス</h3><p class="description">バギーを操り、障害物をかわしてジャンプやターボで駆け抜けよう！レースやチキンレースに挑戦。</p><a class="play" data-analytics-event="portal_launch_yoken_buggy" href="https://akrrx7-lgtm.github.io/yo-ken-buggy/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art pulugo13" aria-hidden="true"><svg class="shateki-art" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="30" height="42" rx="4" fill="#f3e3c9" stroke="#ffeecf" stroke-width="2"/><rect x="42" y="14" width="26" height="34" rx="4" fill="#f0d7bc" stroke="#ffeecf" stroke-width="2"/><rect x="72" y="9" width="32" height="44" rx="4" fill="#f3e3c9" stroke="#ffeecf" stroke-width="2"/><circle cx="23" cy="31" r="8" fill="#fff3dd"/><circle cx="55" cy="31" r="7" fill="#fff3dd"/><circle cx="88" cy="31" r="8" fill="#fff3dd"/><circle cx="23" cy="31" r="4" fill="#d36b7d"/><circle cx="55" cy="31" r="3.5" fill="#4f9cd6"/><circle cx="88" cy="31" r="4" fill="#d36b7d"/><path d="M12 59H101" stroke="#d5a06b" stroke-width="3" stroke-linecap="round"/><path d="M23 52V62M55 48V62M88 53V62" stroke="#b78356" stroke-width="3" stroke-linecap="round"/><path d="M8 61L27 53" stroke="#ffd39f" stroke-width="4" stroke-linecap="round"/><path d="M24 48L31 54L22 58" fill="#ffe8c4"/></svg><strong>プルゴ13の素敵な射的</strong><small>PULUGO 13 MINI</small></div><div class="info"><span class="genre">射的ミニゲーム</span><h3>プルゴ13の素敵な射的</h3><p class="description">素早く標的を見つけて撃ち抜こう！短時間で遊べる射的ミニゲーム集。</p><a class="play" data-analytics-event="portal_launch_pulugo13_mini" href="https://akrrx7-lgtm.github.io/pulugo13-mini/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
 <article class="game"><div class="art pedal" aria-hidden="true"><svg class="controller" viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="72" cy="19" r="15" fill="#ffbe74"/><path d="M3 35L28 12L47 30L59 21L76 35H109" stroke="#87deea" stroke-width="2" fill="#224664"/><g stroke-linecap="round" stroke-linejoin="round"><path d="M6 65H106" stroke="#88bed0" stroke-width="2"/><g stroke="#effbff" stroke-width="3"><circle cx="25" cy="47" r="17"/><circle cx="87" cy="47" r="17"/></g><path d="M25 47L42 26L73 24L54 47H25M54 47L38 19M87 47L70 17" stroke="#ffcd62" stroke-width="4"/><path d="M31 18H45M70 17H81Q88 17 84 24L80 25" stroke="#edfaff" stroke-width="3.5"/><circle cx="54" cy="47" r="5" fill="#183956" stroke="#fafafa" stroke-width="2"/><path d="M54 47L60 54H65" stroke="#fff" stroke-width="2"/></g></svg><strong>ペダルホライズン</strong><small>PEDAL HORIZON</small></div><div class="info"><span class="genre">ロードバイクレース</span><h3>ペダルホライズン</h3><p class="description">サクヤかジュリーを選んでレースに挑戦！ペダルとブレーキを使い分けて、ゴールを目指そう。</p><a class="play" data-analytics-event="portal_launch_pedal_horizon" href="https://akrrx7-lgtm.github.io/pedal_horizon/" target="_blank" rel="noopener noreferrer">▶ ゲームを遊ぶ</a><p class="hint">ゲームは新しいタブで開きます</p></div></article>
-</div></section>
+<!-- ミニゲームの追加位置 -->
+</div>
+<nav class="pager pager-bottom" aria-label="ミニゲームのページ切り替え（下）" hidden></nav>
+</section>
 </main><footer>EL'S GAME CENTER · エルズゲームセンター<p style="line-height:1.7;letter-spacing:normal">当サイトは利用状況の把握のため Google Analytics を使用し、Cookie 等を通じてアクセス情報を収集します。<br><a style="color:inherit" href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google によるデータ利用について</a> · <a style="color:inherit" href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">計測のオプトアウト（対応ブラウザ）</a></p></footer><script>
 document.querySelectorAll('a.play[data-analytics-event]').forEach(function(link){
   link.addEventListener('click', function(){
@@ -83,18 +162,97 @@ document.querySelectorAll('a.play[data-analytics-event]').forEach(function(link)
 });
 
 (function(){
-  var home = document.getElementById('game-list');
-  var mini = document.getElementById('minigames');
-  function showScreen(moveFocus){
-    var isMini = location.hash === '#minigames';
-    home.hidden = isMini;
-    mini.hidden = !isMini;
-    if(moveFocus){
-      window.scrollTo(0,0);
-      document.getElementById(isMini ? 'mini-title' : 'open-minigames').focus({preventScroll:true});
+  'use strict';
+  // ミニゲーム集へのリンクを除き、各一覧の作品を登録順に分ける。
+  var pageSize = 10;
+  function catalog(id, title) {
+    var root = document.getElementById(id);
+    var cards = Array.from(root.querySelectorAll('.games > article.game'));
+    return {
+      root: root, title: document.getElementById(title),
+      cards: cards, pages: Math.max(1, Math.ceil(cards.length / pageSize)),
+      count: root.querySelector('.count'), bar: root.querySelector('.page-bar'),
+      range: root.querySelector('.page-range'), pagers: root.querySelectorAll('.pager')
+    };
+  }
+  var main = catalog('game-list', 'games-title');
+  var mini = catalog('minigames', 'mini-title');
+  var openMini = document.getElementById('open-minigames');
+  var back = mini.root.querySelector('.back-link');
+  main.count.textContent = '掲載ゲーム：' + (main.cards.length + mini.cards.length) + '本';
+  mini.count.textContent = '収録ゲーム：' + mini.cards.length + '本';
+
+  function clampPage(value, max) {
+    return /^\d+$/.test(value) ? Math.max(1, Math.min(Number(value), max)) : 1;
+  }
+  function mainHref(page) {
+    return page === 1 ? '#home' : '#page-' + page;
+  }
+  function miniHref(page, from) {
+    var args = [];
+    if (page > 1) args.push('page=' + page);
+    if (from > 1) args.push('from=' + from);
+    return '#minigames' + (args.length ? '?' + args.join('&') : '');
+  }
+
+  function drawPager(nav, page, pages, hrefFor) {
+    nav.hidden = pages <= 1;
+    nav.textContent = '';
+    if (nav.hidden) return;
+    function control(target, text, classes, label) {
+      var active = target === page;
+      var disabled = target < 1 || target > pages;
+      var el = document.createElement(active || disabled ? 'span' : 'a');
+      el.className = 'page-control ' + classes;
+      el.textContent = text;
+      if (active) {
+        el.setAttribute('aria-current', 'page');
+      } else if (disabled) {
+        el.setAttribute('aria-disabled', 'true');
+      } else {
+        el.href = hrefFor(target);
+        el.setAttribute('aria-label', label);
+      }
+      nav.appendChild(el);
+    }
+    control(page - 1, '前へ', 'step prev', '前のページへ');
+    // 小さい画面でもボタンの大きさを保てるよう、ページ番号は最大3個表示する。
+    var first = Math.max(1, Math.min(page - 1, pages - 2));
+    for (var n = first; n <= Math.min(pages, first + 2); n++) {
+      control(n, String(n), 'number', n + 'ページ目へ');
+    }
+    control(page + 1, '次へ', 'step next', '次のページへ');
+  }
+  function render(moveFocus) {
+    var hash = location.hash.slice(1).split('?');
+    var isMini = hash[0] === 'minigames';
+    var params = new URLSearchParams(hash[1] || '');
+    var match = /^page-(\d+)$/.exec(hash[0]);
+    var from = clampPage(isMini ? params.get('from') : (match && match[1]), main.pages);
+    var list = isMini ? mini : main;
+    var page = isMini ? clampPage(params.get('page'), mini.pages) : from;
+    var start = (page - 1) * pageSize;
+    var end = Math.min(start + pageSize, list.cards.length);
+    main.root.hidden = isMini;
+    mini.root.hidden = !isMini;
+    openMini.href = miniHref(1, from);
+    back.href = mainHref(from);
+    list.cards.forEach(function(card, index) {
+      card.hidden = index < start || index >= end;
+    });
+    list.bar.hidden = list.pages <= 1;
+    list.range.querySelector('span').textContent = (start + 1) + '〜' + end + '本目（全' + list.cards.length + '本）';
+    list.pagers.forEach(function(nav) {
+      drawPager(nav, page, list.pages, function(n) {
+        return isMini ? miniHref(n, from) : mainHref(n);
+      });
+    });
+    if (moveFocus) {
+      list.title.focus({preventScroll:true});
+      list.root.scrollIntoView({block:'start'});
     }
   }
-  window.addEventListener('hashchange',function(){showScreen(true);});
-  showScreen(false);
+  window.addEventListener('hashchange', function(){render(true);});
+  render(false);
 })();
 </script></body></html>
